@@ -117,3 +117,13 @@ http://localhost:5173
 ## Notes
 
 You can extend the project by adding API authentication, improving the UI, or adding new pages and features.
+
+<img width="642" height="742" alt="image" src="https://github.com/user-attachments/assets/093273d4-2e62-4305-aea8-be9d560189f0" />
+<img width="1887" height="725" alt="image" src="https://github.com/user-attachments/assets/ca74b219-b989-4fd3-bf70-d8fb71f61edf" />
+<img width="1917" height="871" alt="image" src="https://github.com/user-attachments/assets/fed7abf7-1c08-4322-b5cb-8512e0c312fa" />
+<img width="1361" height="477" alt="image" src="https://github.com/user-attachments/assets/d0944c29-9921-441b-bce8-dd40c4d7bce6" />
+<img width="1372" height="656" alt="image" src="https://github.com/user-attachments/assets/7dd4b982-59c2-423e-9c61-06af44d20e24" />
+
+
+
+
