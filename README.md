@@ -14,14 +14,44 @@ A React application built with Vite that uses Material UI as the main UI framewo
 - Data fetching with Axios.
 - Navigation with React Router Dom.
 
-## Material UI Usage
-- Global theme setup using `ThemeProvider` and `CssBaseline` in `src/main.jsx`.
-- Layout components such as `Box`, `Container`, and `Paper` for page structure and spacing.
-- Typography with `Typography` for consistent headings and text.
-- Form inputs and buttons using `TextField` and `Button`.
-- Product cards using `Card`, `CardContent`, and `CardMedia`.
-- Small status elements with `Chip`.
-- Responsive design handled through MUI sx props and component layout.
+## Material UI Components
+
+This project extensively uses Material UI components for building a complete and professional interface:
+
+**Layout & Structure:**
+- `AppBar` and `Toolbar` for the navigation bar with sticky positioning
+- `Container` and `Box` for responsive page structure and spacing
+- `Grid` and `Grid.Item` for responsive product layout grid
+- `Paper` for elevated card-like containers
+
+**Typography & Display:**
+- `Typography` for consistent text hierarchy (headings, body text)
+- `Chip` for status and tag display
+
+**Forms & Input:**
+- `TextField` for user input with error validation
+- `Button` and `ButtonGroup` for actions and controls
+- `FormControl`, `Select`, and `MenuItem` for dropdowns
+
+**Cards & Content:**
+- `Card`, `CardContent`, `CardMedia` for product display
+- `List`, `ListItem`, `ListItemText` for cart item listing
+
+**Feedback & Dialogs:**
+- `Dialog`, `DialogTitle`, `DialogContent`, `DialogActions` for confirmation dialogs
+- `Snackbar` for toast notifications
+- `Alert` for success/error messages
+
+**Data Display:**
+- `Rating` for product rating visualization
+- `CircularProgress` for loading states
+- `Skeleton` for content loading placeholders
+
+**Navigation:**
+- `Badge` for cart item count on navbar
+- `Link` integration with React Router
+
+All components use MUI's theming system via `ThemeProvider` for consistent styling throughout the application.
 
 ## Project Structure
 

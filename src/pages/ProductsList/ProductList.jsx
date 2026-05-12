@@ -13,20 +13,34 @@ import {
   CardContent,
   CardMedia,
   Container,
+  Grid,
   Typography,
+  CircularProgress,
+  Rating,
 } from '@mui/material'
 
 function ProductList() {
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
   const { lang } = useContext(LanguagesContext)
 
   useEffect(() => {
+    setLoading(true)
     axios.get('https://dummyjson.com/products').then((res) => {
       setProducts(res.data.products)
+      setLoading(false)
     })
   }, [])
+
+  if (loading) {
+    return (
+      <Container maxWidth="lg" sx={{ py: 4, display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
+        <CircularProgress />
+      </Container>
+    )
+  }
 
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
@@ -34,45 +48,41 @@ function ProductList() {
         {lang === 'en' ? 'Products' : 'المنتجات'}
       </Typography>
 
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: {
-            xs: '1fr',
-            sm: 'repeat(2, minmax(0, 1fr))',
-            md: 'repeat(3, minmax(0, 1fr))',
-          },
-          gap: 3,
-        }}
+      <Grid
+        container
+        spacing={3}
       >
         {products.map((product) => (
-          <Card key={product.id} sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-            <CardMedia
-              component="img"
-              image={product.thumbnail}
-              alt={product.title}
-              sx={{ height: 180, objectFit: 'cover', bgcolor: 'grey.100' }}
-            />
-            <CardContent sx={{ flexGrow: 1 }}>
-              <Typography variant="h6" component="h2" sx={{ fontWeight: 700 }} noWrap>
-                {product.title}
-              </Typography>
-              <Typography variant="h6" color="primary" sx={{ mt: 1, fontWeight: 800 }}>
-                {lang === 'en' ? `$${product.price}` : `${product.price} ج.م`}
-              </Typography>
-            </CardContent>
-            <CardActions sx={{ p: 2, pt: 0, gap: 1 }}>
-              <Button variant="outlined" fullWidth onClick={() => navigate(`/product/${product.id}`)}>
-                {lang === 'en' ? 'View Details' : 'عرض التفاصيل'}
-              </Button>
+          <Grid item xs={12} sm={6} md={4} key={product.id}>
+            <Card sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+              <CardMedia
+                component="img"
+                image={product.thumbnail}
+                alt={product.title}
+                sx={{ height: 180, objectFit: 'cover', bgcolor: 'grey.100' }}
+              />
+              <CardContent sx={{ flexGrow: 1 }}>
+                <Typography variant="h6" component="h2" sx={{ fontWeight: 700 }} noWrap>
+                  {product.title}
+                </Typography>
+                <Rating value={Math.min(5, Math.round(product.rating))} readOnly size="small" sx={{ mt: 1 }} />
+                <Typography variant="h6" color="primary" sx={{ mt: 1, fontWeight: 800 }}>
+                  {lang === 'en' ? `$${product.price}` : `${product.price} ج.م`}
+                </Typography>
+              </CardContent>
+              <CardActions sx={{ p: 2, pt: 0, gap: 1 }}>
+                <Button variant="outlined" fullWidth onClick={() => navigate(`/product/${product.id}`)}>
+                  {lang === 'en' ? 'View Details' : 'عرض التفاصيل'}
+                </Button>
 
-              <Button variant="contained" fullWidth onClick={() => dispatch(addToCart(product))}>
-                {lang === 'en' ? 'Add to Cart' : 'أضف للسلة'}
-              </Button>
-            </CardActions>
-          </Card>
+                <Button variant="contained" fullWidth onClick={() => dispatch(addToCart(product))}>
+                  {lang === 'en' ? 'Add to Cart' : 'أضف للسلة'}
+                </Button>
+              </CardActions>
+            </Card>
+          </Grid>
         ))}
-      </Box>
+      </Grid>
     </Container>
   )
 }

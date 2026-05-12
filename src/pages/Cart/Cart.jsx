@@ -1,5 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { removeFromCart, increaseQuantity, decreaseQuantity } from '../../redux/reducer/CartSilce'
+import { useState } from 'react'
 import {
   Box,
   Button,
@@ -12,11 +13,20 @@ import {
   Paper,
   Stack,
   Typography,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Snackbar,
+  Alert,
 } from '@mui/material'
 
 function Cart() {
   const { items } = useSelector((state) => state.cartSlice)
   const dispatch = useDispatch()
+  const [deleteIndex, setDeleteIndex] = useState(null)
+  const [openDialog, setOpenDialog] = useState(false)
+  const [openSnackbar, setOpenSnackbar] = useState(false)
 
   const totalPrice = items.reduce((action, item) => {
     return action + item.price * item.quantity
@@ -42,7 +52,10 @@ function Cart() {
                 <ListItem
                   disableGutters
                   secondaryAction={
-                    <Button color="error" variant="outlined" onClick={() => dispatch(removeFromCart(index))}>
+                    <Button color="error" variant="outlined" onClick={() => {
+                      setDeleteIndex(index)
+                      setOpenDialog(true)
+                    }}>
                       Remove
                     </Button>
                   }
@@ -74,6 +87,31 @@ function Cart() {
           </Box>
         </Paper>
       )}
+
+      <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
+        <DialogTitle>Remove Item</DialogTitle>
+        <DialogContent>
+          Are you sure you want to remove this item from the cart?
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setOpenDialog(false)}>Cancel</Button>
+          <Button
+            color="error"
+            variant="contained"
+            onClick={() => {
+              dispatch(removeFromCart(deleteIndex))
+              setOpenDialog(false)
+              setOpenSnackbar(true)
+            }}
+          >
+            Remove
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Snackbar open={openSnackbar} autoHideDuration={3000} onClose={() => setOpenSnackbar(false)}>
+        <Alert severity="success">Item removed from cart</Alert>
+      </Snackbar>
     </Container>
   )
 }

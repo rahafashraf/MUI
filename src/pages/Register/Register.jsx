@@ -1,11 +1,12 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Formik, Form } from 'formik'
 import * as Yup from 'yup'
 import { useNavigate } from 'react-router-dom'
-import { Box, Typography, TextField, Button, Paper, Container } from '@mui/material'
+import { Box, Typography, TextField, Button, Paper, Container, Alert, Stack } from '@mui/material'
 
 function Register() {
   const navigate = useNavigate()
+  const [submitSuccess, setSubmitSuccess] = useState(false)
 
   const validationSchema = Yup.object({
     email: Yup.string().email('Invalid email format').required('Required'),
@@ -22,11 +23,16 @@ function Register() {
           Register
         </Typography>
 
+        {submitSuccess && <Alert severity="success" sx={{ mb: 2 }}>Account created successfully! Redirecting...</Alert>}
+
         <Formik
           initialValues={{ name: '', email: '', username: '', password: '', confirmPassword: '' }}
           validationSchema={validationSchema}
           onSubmit={() => {
-            navigate('/products')
+            setSubmitSuccess(true)
+            setTimeout(() => {
+              navigate('/products')
+            }, 2000)
           }}
         >
           {({ errors, touched, handleChange, handleBlur, values }) => (
